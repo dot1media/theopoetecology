@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theopoetecology</title>
+<meta name="description" content="An interdisciplinary framework reading theology, making and habitat as one relation. Theos, Poiesis, Oikos.">
+<meta property="og:title" content="Theopoetecology">
+<meta property="og:description" content="An interdisciplinary framework reading theology, making and habitat as one relation.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://theopoetecology.org/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1B1F1A;
+    --moss:#4A5A3C;
+    --moss-deep:#37442C;
+    --clay:#9A5B34;
+    --parchment:#F7F4EC;
+    --parchment-2:#EFEAE0;
+    --rule:#DBD3C2;
+    --muted:#5C5C4F;
+    --display:"Fraunces", Georgia, "Times New Roman", serif;
+    --text:"Source Serif 4", Georgia, "Times New Roman", serif;
+    --measure:34rem;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--parchment);color:var(--ink);
+    font-family:var(--text);
+    font-size:clamp(1rem,.96rem + .2vw,1.075rem);
+    line-height:1.72;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{width:min(100% - 2.5rem, 66rem);margin-inline:auto}
+  h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.14;margin:0;letter-spacing:-.012em}
+  p{margin:0 0 1.15em}p:last-child{margin-bottom:0}
+  a{color:var(--moss);text-underline-offset:.18em;text-decoration-thickness:.5px}
+  a:hover{color:var(--clay)}
+
+  .eyebrow{
+    font-family:var(--text);font-size:.71rem;font-weight:600;
+    letter-spacing:.2em;text-transform:uppercase;color:var(--moss);margin:0 0 1.1rem;
+  }
+
+  header{border-bottom:1px solid var(--rule)}
+  .bar{display:flex;align-items:baseline;justify-content:space-between;gap:1.5rem;padding:1.3rem 0}
+  .mark{font-family:var(--display);font-weight:500;font-size:1.22rem;letter-spacing:-.01em;text-decoration:none;color:var(--ink)}
+  nav{display:flex;gap:1.5rem;font-size:.87rem}
+  nav a{color:var(--muted);text-decoration:none}
+  nav a:hover{color:var(--moss)}
+  @media(max-width:640px){
+    .bar{flex-wrap:wrap;align-items:center;gap:.55rem 1rem;padding:1.05rem 0}
+    .mark{font-size:1.05rem}
+    nav{width:100%;gap:1rem;font-size:.8rem;flex-wrap:wrap}
+  }
+
+  .hero{padding:clamp(4rem,10vw,7.5rem) 0 clamp(3rem,7vw,5rem)}
+  .hero h1{font-size:clamp(2.6rem,1.6rem + 4.4vw,5rem);margin-bottom:1.6rem}
+  .roots{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;align-items:center;margin-bottom:2rem}
+  .root{font-family:var(--text);font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--clay)}
+  .root span{color:var(--rule);margin-left:1.4rem}
+  .lede{font-family:var(--display);font-weight:300;font-size:clamp(1.25rem,1.05rem + .8vw,1.7rem);line-height:1.46;color:var(--muted);max-width:40rem}
+
+  section.band{padding:clamp(3.5rem,8vw,6rem) 0}
+  .alt{background:var(--parchment-2)}
+  .dark{background:var(--ink);color:var(--parchment)}
+  .dark h2{color:var(--parchment)}
+  .dark p{color:#CAC9BC}
+  .dark .eyebrow{color:#9FB088}
+  .dark a{color:#A9BE8C}
+  .dark a:hover{color:#D2A071}
+
+  .sechead{max-width:44rem;margin-bottom:3rem}
+  .sechead h2{font-size:clamp(1.7rem,1.3rem + 1.7vw,2.5rem);margin-bottom:1rem}
+  .sechead p{color:var(--muted);max-width:var(--measure)}
+  .dark .sechead p{color:#CAC9BC}
+
+  .triad{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.8rem,4vw,3.4rem)}
+  @media(max-width:760px){.triad{grid-template-columns:1fr;gap:2.2rem}}
+  .term .gk{font-family:var(--display);font-size:1.6rem;font-weight:500;margin-bottom:.1rem}
+  .term .en{font-family:var(--text);font-size:.71rem;letter-spacing:.18em;text-transform:uppercase;color:var(--clay);font-weight:600;margin-bottom:.9rem}
+  .term p{font-size:.97rem;color:var(--muted)}
+  .term::before{content:"";display:block;width:2.2rem;height:2px;background:var(--moss);margin-bottom:1.1rem}
+
+  /* The five stages are a sequence of five distinct movements. They are laid
+     out as five full-width rows at every breakpoint, never as a grid, so that
+     no screen width can ever group two of them into a visual pair. */
+  .stage{display:grid;grid-template-columns:5.5rem 1fr;gap:clamp(1rem,3vw,2.4rem);
+    padding:1.9rem 0;border-top:1px solid var(--rule);align-items:start}
+  .stage:last-child{border-bottom:1px solid var(--rule)}
+  .stage .num{font-family:var(--display);font-size:1rem;font-weight:500;color:var(--clay);letter-spacing:.1em;padding-top:.45rem}
+  .stage h3{font-size:clamp(1.5rem,1.2rem + 1.1vw,2rem);margin-bottom:.6rem}
+  .stage p{color:var(--muted);max-width:40rem}
+  @media(max-width:620px){.stage{grid-template-columns:1fr;gap:.4rem}.stage .num{padding-top:0}}
+
+  .todo{
+    display:block;border:1px dashed var(--clay);border-radius:3px;
+    padding:.7rem .95rem;color:var(--clay);background:rgba(154,91,52,.05);
+    font-size:.92rem;font-style:italic;max-width:40rem;
+  }
+
+  .works{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(1.6rem,3.5vw,2.8rem)}
+  @media(max-width:720px){.works{grid-template-columns:1fr}}
+  .work{border-top:1px solid var(--rule);padding-top:1.3rem}
+  .dark .work{border-top-color:rgba(247,244,236,.22)}
+  .work .kind{font-family:var(--text);font-size:.69rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--clay);margin-bottom:.6rem}
+  .dark .work .kind{color:#D2A071}
+  .work h3{font-size:1.2rem;margin-bottom:.5rem}
+  .work p{font-size:.95rem;color:var(--muted)}
+
+  .cta{display:inline-flex;align-items:center;gap:.6rem;margin-top:1.8rem;
+    padding:.85rem 1.6rem;background:var(--moss);color:#fff;text-decoration:none;
+    font-size:.92rem;font-weight:600;border-radius:2px;transition:background .18s ease}
+  .cta:hover{background:var(--clay);color:#fff}
+  .cta span{transition:transform .18s ease}
+  .cta:hover span{transform:translateX(3px)}
+
+  footer{border-top:1px solid var(--rule);padding:2.8rem 0;font-size:.86rem;color:var(--muted)}
+  .footgrid{display:flex;flex-wrap:wrap;gap:1.4rem;justify-content:space-between}
+  footer a{color:var(--muted)}footer a:hover{color:var(--moss)}
+  .footlinks{display:flex;gap:1.3rem;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="mark" href="/">Theopoetecology</a>
+    <nav>
+      <a href="#framework">The framework</a>
+      <a href="#stages">The stages</a>
+      <a href="#work">Work</a>
+      <a href="#journal">Journal</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero wrap">
+    <h1>Theopoetecology</h1>
+    <div class="roots">
+      <span class="root">Theos<span>·</span></span>
+      <span class="root">Poiesis<span>·</span></span>
+      <span class="root">Oikos</span>
+    </div>
+    <p class="lede">An interdisciplinary framework that reads theology, making and habitat as a single relation rather than three adjacent subjects.</p>
+  </section>
+
+  <section class="band alt" id="framework">
+    <div class="wrap">
+      <div class="sechead">
+        <p class="eyebrow">The framework</p>
+        <h2>Three words that will not stay separate</h2>
+        <p>The name is a compound because the argument is. Take any one of the three on its own and the other two turn into background, which is precisely the move this framework refuses.</p>
+      </div>
+      <div class="triad">
+        <div class="term">
+          <div class="gk">Theos</div>
+          <div class="en">God</div>
+          <p>The God who speaks and is spoken of. Not a theme laid over the material afterward, but the one in relation to whom making and dwelling are intelligible at all.</p>
+        </div>
+        <div class="term">
+          <div class="gk">Poiesis</div>
+          <div class="en">Making</div>
+          <p>The human work of making and naming. Craft, language, liturgy, image, cultivation. What hands and words do to the world they are given.</p>
+        </div>
+        <div class="term">
+          <div class="gk">Oikos</div>
+          <div class="en">Household, habitat</div>
+          <p>The household and habitat in which both occur. A particular place with particular weather, soil and neighbours, not an abstraction called nature.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="stages">
+    <div class="wrap">
+      <div class="sechead">
+        <p class="eyebrow">The five stages</p>
+        <h2>Seed, Root, Growth, Fruit, Harvest</h2>
+        <p>Five distinct movements. Each stands on its own and does work the others do not do.</p>
+      </div>
+
+      <div class="stage">
+        <div class="num">I</div>
+        <div>
+          <h3>Seed</h3>
+          <p class="todo">Your sentence on Seed goes here. One or two lines saying what this stage does that no other stage does.</p>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="num">II</div>
+        <div>
+          <h3>Root</h3>
+          <p class="todo">Your sentence on Root goes here.</p>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="num">III</div>
+        <div>
+          <h3>Growth</h3>
+          <p class="todo">Your sentence on Growth goes here.</p>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="num">IV</div>
+        <div>
+          <h3>Fruit</h3>
+          <p class="todo">Your sentence on Fruit goes here.</p>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="num">V</div>
+        <div>
+          <h3>Harvest</h3>
+          <p class="todo">Your sentence on Harvest goes here.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="work">
+    <div class="wrap">
+      <div class="sechead">
+        <p class="eyebrow">Work</p>
+        <h2>Where the framework has been put to use</h2>
+        <p>The same argument worked out in four registers: scholarly, fictional, spoken and practical.</p>
+      </div>
+      <div class="works">
+        <div class="work">
+          <div class="kind">Book</div>
+          <h3 class="todo" style="font-style:italic">Book title goes here</h3>
+          <p>The framework set out in full. Available in paperback and for Kindle.</p>
+          <p><a href="https://www.amazon.com/dp/B0DHKRX55W">Read it on Amazon</a></p>
+        </div>
+        <div class="work">
+          <div class="kind">Novel</div>
+          <h3>Ariyal's Hue</h3>
+          <p>Christian psychological fiction, structured around the five stages. The framework carried as narrative rather than argument.</p>
+        </div>
+        <div class="work">
+          <div class="kind">Episodes</div>
+          <h3>Twelve scripted episodes</h3>
+          <p>The framework in spoken register, written to be heard rather than read.</p>
+        </div>
+        <div class="work">
+          <div class="kind">Field manual</div>
+          <h3>Visual Storytelling Field Manual</h3>
+          <p>The practical end. Stage diagrams and a twelve-shot master sequence, for working the framework through a camera.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band dark" id="journal">
+    <div class="wrap">
+      <div class="sechead">
+        <p class="eyebrow">The journal</p>
+        <h2>The Journal of Theopoetecology</h2>
+        <p>A peer-reviewed, open access journal published by 1Prayer Research Collective, reading at the intersection this framework names.</p>
+      </div>
+      <p style="max-width:38rem;color:#CAC9BC">The journal is a venue, not a school. Theopoetecology is the lens its editors read through, and contributors are under no obligation to adopt the framework or any part of its vocabulary. Submissions are assessed on the quality of their argument and their evidence.</p>
+      <a class="cta" href="https://journal.1prayerresearch.org">Visit the journal <span>&rarr;</span></a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footgrid">
+    <div>Theopoetecology<br>Wasilla, Alaska</div>
+    <div class="footlinks">
+      <a href="https://journal.1prayerresearch.org">The Journal of Theopoetecology</a>
+      <a href="https://1prayerresearch.org">1Prayer Research Collective</a>
+      <a href="mailto:contact@1prayerresearch.org">contact@1prayerresearch.org</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
