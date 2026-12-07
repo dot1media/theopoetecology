@@ -49,9 +49,13 @@ All derived from the supplied emblem with the background removed and edges un-co
 
 Seed, Root, Growth, Fruit and Harvest are five distinct movements and must never be merged or presented as pairs. They are laid out as five full-width rows at every breakpoint rather than in a grid, because a grid wraps into pairs at some screen widths. Keep that layout if the section is edited.
 
+## Content source
+
+The framework content on the page (the three roots, the Symbolic Ecosystem Model, the five stages of Theopoetecological Narrative Form, and the eight domains of the Analytical Coding Protocol) is condensed from the author's own article, *Theopoetecology: Toward an Integrative Framework for Theological, Poetic, and Ecological Meaning-Making*. It is summarised rather than reproduced.
+
 ## Before deploying
 
-- [ ] Write the five stage descriptions, replacing the dashed placeholder boxes
 - [ ] Replace the book title placeholder in the Work section
 - [ ] Confirm whether *Ariyal's Hue* is purchasable, and add a link if so
 - [ ] Confirm the twelve episodes are published somewhere linkable
+- [ ] Check that the journal the article is under review with permits authors to describe the work publicly before a decision

@@ -16,26 +16,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#192D30;
-    --slate:#2C4044;
-    --gold:#B0863F;
-    --gold-lift:#CDA456;
-    --paper:#FDFCF8;
-    --paper-2:#F4F1E8;
-    --rule:#DFD9CA;
-    --muted:#5C6A6D;
+    --ink:#192D30;--slate:#2C4044;--gold:#B0863F;--gold-lift:#CDA456;
+    --paper:#FDFCF8;--paper-2:#F4F1E8;--rule:#DFD9CA;--muted:#5C6A6D;
     --display:"Cormorant Garamond", Garamond, "Times New Roman", serif;
     --text:"Source Serif 4", Georgia, "Times New Roman", serif;
     --measure:34rem;
   }
   *,*::before,*::after{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-  body{
-    margin:0;background:var(--paper);color:var(--ink);
-    font-family:var(--text);
-    font-size:clamp(1rem,.96rem + .2vw,1.075rem);
-    line-height:1.72;-webkit-font-smoothing:antialiased;
-  }
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--text);
+    font-size:clamp(1rem,.96rem + .2vw,1.075rem);line-height:1.72;-webkit-font-smoothing:antialiased}
   .wrap{width:min(100% - 2.5rem, 66rem);margin-inline:auto}
   h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.14;margin:0;letter-spacing:-.005em}
   p{margin:0 0 1.15em}p:last-child{margin-bottom:0}
@@ -43,38 +33,34 @@
   a:hover{color:var(--ink)}
   img{max-width:100%;height:auto;display:block}
 
-  .eyebrow{
-    font-family:var(--text);font-size:.71rem;font-weight:600;
-    letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 1.1rem;
-  }
+  .eyebrow{font-family:var(--text);font-size:.71rem;font-weight:600;
+    letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 1.1rem}
 
   header{border-bottom:1px solid var(--rule)}
   .bar{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:1rem 0}
   .brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:inherit}
   .brand img{width:40px;height:40px}
   .brand b{font-family:var(--display);font-weight:600;font-size:1.2rem;letter-spacing:.01em;white-space:nowrap}
-  nav{display:flex;gap:1.5rem;font-size:.87rem}
+  nav{display:flex;gap:1.35rem;font-size:.86rem}
   nav a{color:var(--muted);text-decoration:none}
   nav a:hover{color:var(--gold)}
-  @media(max-width:700px){
+  @media(max-width:820px){
     .bar{flex-wrap:wrap;gap:.55rem 1rem;padding:.9rem 0}
     .brand b{font-size:1.05rem}
-    nav{width:100%;gap:1rem;font-size:.8rem;flex-wrap:wrap}
+    nav{width:100%;gap:.95rem;font-size:.79rem;flex-wrap:wrap}
   }
 
   .hero{padding:clamp(3rem,8vw,5.5rem) 0 clamp(2.8rem,6vw,4.5rem);text-align:center}
   .hero h1{margin:0 0 2.2rem}
   .hero h1 img{width:min(100%,46rem);margin-inline:auto}
-  .lede{
-    font-family:var(--display);font-weight:400;
+  .lede{font-family:var(--display);font-weight:400;
     font-size:clamp(1.25rem,1.05rem + .8vw,1.75rem);line-height:1.46;
-    color:var(--muted);max-width:42rem;margin-inline:auto;
-  }
+    color:var(--muted);max-width:44rem;margin-inline:auto}
 
   section.band{padding:clamp(3.5rem,8vw,6rem) 0}
   .alt{background:var(--paper-2)}
   .dark{background:var(--ink);color:var(--paper)}
-  .dark h2{color:var(--paper)}
+  .dark h2,.dark h3{color:var(--paper)}
   .dark p{color:#C3CCCD}
   .dark .eyebrow{color:var(--gold-lift)}
   .dark a{color:var(--gold-lift)}
@@ -88,26 +74,39 @@
   .triad{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.8rem,4vw,3.4rem)}
   @media(max-width:760px){.triad{grid-template-columns:1fr;gap:2.2rem}}
   .term .gk{font-family:var(--display);font-size:1.7rem;font-weight:600;margin-bottom:.1rem}
-  .term .en{font-family:var(--text);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:.9rem}
+  .term .en{font-family:var(--text);font-size:.74rem;letter-spacing:.1em;color:var(--gold);font-weight:600;margin-bottom:.9rem}
   .term p{font-size:.97rem;color:var(--muted)}
   .term::before{content:"";display:block;width:2.2rem;height:2px;background:var(--gold);margin-bottom:1.1rem}
 
-  /* The five stages are five distinct movements. They are laid out as five
-     full-width rows at every breakpoint, never a grid, because a grid wraps
-     into pairs at some widths and these must never read as paired. */
+  .flow{max-width:46rem;margin:0 auto}
+  .node{border:1px solid rgba(253,252,248,.3);border-radius:3px;padding:.85rem 1.1rem;
+    text-align:center;font-size:.96rem;background:rgba(253,252,248,.04)}
+  .node.lead{border-color:var(--gold-lift);background:rgba(205,164,86,.1)}
+  .node.end{border-color:var(--gold-lift);background:rgba(205,164,86,.14)}
+  .node small{display:block;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-lift);margin-bottom:.2rem}
+  .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}
+  @media(max-width:620px){.trio{grid-template-columns:1fr}}
+  .arrow{display:block;text-align:center;color:var(--gold-lift);font-size:1.1rem;line-height:1;margin:.6rem 0}
+  .cycle{margin-top:1.6rem;font-size:.9rem;color:#C3CCCD;text-align:center;font-style:italic}
+
+  /* Five distinct movements, laid out as five full-width rows at every
+     breakpoint, never a grid, so no width can group them into pairs. */
   .stage{display:grid;grid-template-columns:5.5rem 1fr;gap:clamp(1rem,3vw,2.4rem);
-    padding:1.9rem 0;border-top:1px solid var(--rule);align-items:start}
+    padding:2rem 0;border-top:1px solid var(--rule);align-items:start}
   .stage:last-child{border-bottom:1px solid var(--rule)}
   .stage .num{font-family:var(--display);font-size:1.05rem;font-weight:600;color:var(--gold);letter-spacing:.1em;padding-top:.5rem}
-  .stage h3{font-size:clamp(1.55rem,1.2rem + 1.2vw,2.1rem);margin-bottom:.6rem}
+  .stage h3{font-size:clamp(1.55rem,1.2rem + 1.2vw,2.1rem);margin-bottom:.2rem}
+  .stage .eco{font-family:var(--text);font-size:.7rem;letter-spacing:.17em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:.8rem}
   .stage p{color:var(--muted);max-width:40rem}
+  .stage .res{font-size:.9rem;color:var(--muted);border-left:2px solid var(--rule);padding-left:.9rem;margin-top:.9rem}
   @media(max-width:620px){.stage{grid-template-columns:1fr;gap:.4rem}.stage .num{padding-top:0}}
 
-  .todo{
-    display:block;border:1px dashed var(--gold);border-radius:3px;
-    padding:.7rem .95rem;color:#8A6526;background:rgba(176,134,63,.07);
-    font-size:.92rem;font-style:italic;max-width:40rem;
-  }
+  .domains{display:grid;grid-template-columns:repeat(2,1fr);gap:0 clamp(2rem,4vw,3.4rem)}
+  @media(max-width:760px){.domains{grid-template-columns:1fr}}
+  .domain{border-top:1px solid var(--rule);padding:1.1rem 0}
+  .domain h3{font-size:1.1rem;margin-bottom:.25rem}
+  .domain h3 span{color:var(--gold);font-size:.85rem;margin-right:.45rem}
+  .domain p{font-size:.93rem;color:var(--muted);margin:0}
 
   .works{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(1.6rem,3.5vw,2.8rem)}
   @media(max-width:720px){.works{grid-template-columns:1fr}}
@@ -116,6 +115,9 @@
   .work h3{font-size:1.3rem;margin-bottom:.5rem}
   .work p{font-size:.95rem;color:var(--muted)}
 
+  .todo{display:block;border:1px dashed var(--gold);border-radius:3px;padding:.7rem .95rem;
+    color:#8A6526;background:rgba(176,134,63,.07);font-size:.92rem;font-style:italic;max-width:40rem}
+
   .cta{display:inline-flex;align-items:center;gap:.6rem;margin-top:1.8rem;
     padding:.85rem 1.6rem;background:var(--gold);color:#17262A;text-decoration:none;
     font-size:.92rem;font-weight:600;border-radius:2px;transition:background .18s ease}
@@ -123,7 +125,8 @@
   .cta span{transition:transform .18s ease}
   .cta:hover span{transform:translateX(3px)}
 
-  footer{background:var(--ink);color:#C3CCCD;padding:3.2rem 0 2.6rem;font-size:.86rem;border-top:1px solid rgba(253,252,248,.14)}
+  footer{background:var(--ink);color:#C3CCCD;padding:3.2rem 0 2.6rem;font-size:.86rem;
+    border-top:1px solid rgba(253,252,248,.14)}
   footer img{width:min(100%,26rem);margin-bottom:1.8rem}
   .footgrid{display:flex;flex-wrap:wrap;gap:1.4rem;justify-content:space-between;align-items:flex-end}
   footer a{color:#C3CCCD}
@@ -141,7 +144,9 @@
     </a>
     <nav>
       <a href="#framework">The framework</a>
-      <a href="#stages">The stages</a>
+      <a href="#model">The model</a>
+      <a href="#stages">Narrative form</a>
+      <a href="#protocol">The protocol</a>
       <a href="#work">Work</a>
       <a href="#journal">Journal</a>
     </nav>
@@ -152,32 +157,69 @@
 
   <section class="hero wrap">
     <h1><img src="assets/logo.png" alt="Theopoetecology: a faithful ecology of God, creation, and humanity. A research framework for theological, poetic, and ecological inquiry."></h1>
-    <p class="lede">An interdisciplinary framework that reads theology, making and habitat as a single relation rather than three adjacent subjects.</p>
+    <p class="lede">An interdisciplinary framework for studying how divine meaning emerges through relational ecosystems of symbolic communication: Scripture, ecological imagery, poetic language, cultural narrative, and human experience.</p>
   </section>
 
   <section class="band alt" id="framework">
     <div class="wrap">
       <div class="sechead">
         <p class="eyebrow">The framework</p>
-        <h2>Three words that will not stay separate</h2>
-        <p>The name is a compound because the argument is. Take any one of the three on its own and the other two turn into background, which is precisely the move this framework refuses.</p>
+        <h2>Three roots, each carrying intellectual weight</h2>
+        <p>The name is a constructed hybrid, and each of its three components makes a commitment about the kind of phenomenon the framework describes.</p>
       </div>
       <div class="triad">
         <div class="term">
-          <div class="gk">Theos</div>
-          <div class="en">God</div>
-          <p>The God who speaks and is spoken of. Not a theme laid over the material afterward, but the one in relation to whom making and dwelling are intelligible at all.</p>
+          <div class="gk">Theo-</div>
+          <div class="en">&theta;&epsilon;&#972;&sigmaf;</div>
+          <p>Questions of meaning, value, transcendence, ethical obligation, suffering and hope are irreducible to questions of cultural production or ecological function alone.</p>
         </div>
         <div class="term">
-          <div class="gk">Poiesis</div>
-          <div class="en">Making</div>
-          <p>The human work of making and naming. Craft, language, liturgy, image, cultivation. What hands and words do to the world they are given.</p>
+          <div class="gk">Poet-</div>
+          <div class="en">&pi;&omicron;&#943;&eta;&sigma;&iota;&sigmaf;</div>
+          <p>Theology is not only propositional reasoning but creative articulation. The form of theological expression is constitutive of its meaning, not instrumental to it.</p>
         </div>
         <div class="term">
-          <div class="gk">Oikos</div>
-          <div class="en">Household, habitat</div>
-          <p>The household and habitat in which both occur. A particular place with particular weather, soil and neighbours, not an abstraction called nature.</p>
+          <div class="gk">Eco-</div>
+          <div class="en">&omicron;&#7990;&kappa;&omicron;&sigmaf;</div>
+          <p>Meaning does not emerge in isolation but in ecosystems of relation. The relational, systemic and environmental dimensions are architecturally present, not thematic.</p>
         </div>
+      </div>
+      <p style="margin-top:2.6rem;max-width:44rem;color:var(--muted)">Together these roots define the framework's object of inquiry: the interaction between symbolic environments constituted by all three dimensions at once. Theopoetecology is not a synthesis of existing fields but an integrative analytical framework whose primary object has not been systematically studied by any adjacent discipline.</p>
+    </div>
+  </section>
+
+  <section class="band dark" id="model">
+    <div class="wrap">
+      <div class="sechead">
+        <p class="eyebrow">Theoretical architecture</p>
+        <h2>The Symbolic Ecosystem Model</h2>
+        <p>Theological perception emerges through symbolic ecosystems rather than through singular, isolated, or merely propositional acts of transmission.</p>
+      </div>
+
+      <div class="flow">
+        <div class="node lead"><small>Source</small>Divine meaning and revelation</div>
+        <div class="arrow">&darr;</div>
+        <div class="trio">
+          <div class="node">Scriptural imagery</div>
+          <div class="node">Ecological symbolism</div>
+          <div class="node">Cultural narratives</div>
+        </div>
+        <div class="arrow">&darr;</div>
+        <div class="node">Poetic and aesthetic expression</div>
+        <div class="arrow">&darr;</div>
+        <div class="node">Lived human experience</div>
+        <div class="arrow">&darr;</div>
+        <div class="node"><small>Interaction</small>Interpretive ecology</div>
+        <div class="arrow">&darr;</div>
+        <div class="node">Theological perception</div>
+        <div class="arrow">&darr;</div>
+        <div class="node end"><small>Outcome</small>Practical formation and ethical response</div>
+        <p class="cycle">The linear presentation is a convenience of exposition. In lived experience a single moment of perception may activate every environment at once.</p>
+      </div>
+
+      <div style="max-width:44rem;margin-top:3rem">
+        <p>The model begins with revelation rather than human cultural production. Theopoetecology does not reduce theological meaning to symbolic activity; it holds that there is something to be received, not only constructed. What it insists is that the receiving always happens through symbolic forms. There is no unmediated delivery of divine truth that bypasses language, image, body, community and the living world.</p>
+        <p>It ends with formation. The framework measures its success not by the elegance of its model but by the quality of the formation it enables.</p>
       </div>
     </div>
   </section>
@@ -185,16 +227,18 @@
   <section class="band" id="stages">
     <div class="wrap">
       <div class="sechead">
-        <p class="eyebrow">The five stages</p>
-        <h2>Seed, Root, Growth, Fruit, Harvest</h2>
-        <p>Five distinct movements. Each stands on its own and does work the others do not do.</p>
+        <p class="eyebrow">Narrative theory</p>
+        <h2>Theopoetecological Narrative Form</h2>
+        <p>A model of narrative development organised around ecological maturation rather than conflict escalation. The question driving the narrative is not what the protagonist will overcome, but who is becoming.</p>
       </div>
 
       <div class="stage">
         <div class="num">I</div>
         <div>
           <h3>Seed</h3>
-          <p class="todo">Your sentence on Seed goes here. One or two lines saying what this stage does that no other stage does.</p>
+          <div class="eco">Germination, potential</div>
+          <p>A calling, question, crisis or symbolic image that generates the narrative. Small, yet containing the potential of the entire arc.</p>
+          <p class="res">Divine initiative. The kingdom in its smallest form. Mark 4:30&ndash;32.</p>
         </div>
       </div>
 
@@ -202,7 +246,9 @@
         <div class="num">II</div>
         <div>
           <h3>Root</h3>
-          <p class="todo">Your sentence on Root goes here.</p>
+          <div class="eco">Underground formation</div>
+          <p>Internal struggle, grounding and unseen formation beneath the surface. The invisible work that makes visible transformation possible. Most narrative models have no category for necessary work that leaves no mark on the surface.</p>
+          <p class="res">Spiritual formation. Kenosis. The desert experience, the forty years in the wilderness.</p>
         </div>
       </div>
 
@@ -210,7 +256,9 @@
         <div class="num">III</div>
         <div>
           <h3>Growth</h3>
-          <p class="todo">Your sentence on Growth goes here.</p>
+          <div class="eco">Visible emergence</div>
+          <p>Transformation becomes visible. Conflict, movement, exploration and outward change.</p>
+          <p class="res">Discipleship. The struggle toward wholeness. The working out of vocation.</p>
         </div>
       </div>
 
@@ -218,7 +266,9 @@
         <div class="num">IV</div>
         <div>
           <h3>Fruit</h3>
-          <p class="todo">Your sentence on Fruit goes here.</p>
+          <div class="eco">Ripened meaning</div>
+          <p>The visible outcome: realisation, reconciliation, wisdom, redemption or sacrifice. Meaning made tangible and formative.</p>
+          <p class="res">Revelation. Reconciliation. Sacrifice. The harvest of formation.</p>
         </div>
       </div>
 
@@ -226,18 +276,43 @@
         <div class="num">V</div>
         <div>
           <h3>Harvest</h3>
-          <p class="todo">Your sentence on Harvest goes here.</p>
+          <div class="eco">Legacy and generativity</div>
+          <p>The story extends beyond itself into community, generation, and the planting of new seeds for new narratives. It has no direct equivalent in conflict-driven models.</p>
+          <p class="res">Mission. Community formation. The transmission of wisdom. Generativity.</p>
         </div>
       </div>
+
+      <p style="margin-top:2.4rem;max-width:44rem;color:var(--muted)">The form is cyclical rather than linear: Harvest produces Seed. This corresponds to the ecological reality of nutrient cycling, in which the ended thing becomes the source of new beginning, and to the actual experience of theological formation.</p>
     </div>
   </section>
 
-  <section class="band alt" id="work">
+  <section class="band alt" id="protocol">
+    <div class="wrap">
+      <div class="sechead">
+        <p class="eyebrow">Methodology</p>
+        <h2>The Analytical Coding Protocol</h2>
+        <p>Eight domains for systematic analysis, designed to be applied across texts, traditions and media rather than embedded in a single disciplinary field.</p>
+      </div>
+      <div class="domains">
+        <div class="domain"><h3><span>1</span>Divine Referent</h3><p>What aspect of God or divine action is implied, invoked, or addressed?</p></div>
+        <div class="domain"><h3><span>2</span>Symbolic Vehicle</h3><p>What is the primary metaphor, image, or symbol through which meaning is carried?</p></div>
+        <div class="domain"><h3><span>3</span>Ecological Logic</h3><p>How do patterns of growth, interdependence, decay, renewal, or seasonal movement operate in this material?</p></div>
+        <div class="domain"><h3><span>4</span>Poetic Logic</h3><p>How do metaphor, paradox, imagery, rhythm, and narrative form shape theological meaning?</p></div>
+        <div class="domain"><h3><span>5</span>Contextual Environment</h3><p>What is the primary symbolic context: scriptural, cultural, artistic, liturgical, or experiential?</p></div>
+        <div class="domain"><h3><span>6</span>Interpretive Effect</h3><p>What is the apparent effect on the reader or community: wonder, conviction, transformation, grief, ecological awareness?</p></div>
+        <div class="domain"><h3><span>7</span>Temporal Movement</h3><p>Does meaning arrive immediately, or does it ripen, deepening through contemplation and lived experience over time?</p></div>
+        <div class="domain"><h3><span>8</span>Relational Outcome</h3><p>What ethical response, spiritual formation, or community impact is implied or described?</p></div>
+      </div>
+      <p style="margin-top:2.6rem;max-width:44rem;color:var(--muted)">Domain 7 operationalises <em>Ripening</em>, the framework's account of theological understanding that cannot be received immediately and requires living into. A fruit does not ripen in a moment. It requires the sustained interaction of seed, root, water, light, soil, time and season.</p>
+    </div>
+  </section>
+
+  <section class="band" id="work">
     <div class="wrap">
       <div class="sechead">
         <p class="eyebrow">Work</p>
         <h2>Where the framework has been put to use</h2>
-        <p>The same argument worked out in four registers: scholarly, fictional, spoken and practical.</p>
+        <p>The same argument worked out in several registers: scholarly, fictional, spoken and practical.</p>
       </div>
       <div class="works">
         <div class="work">
@@ -245,6 +320,11 @@
           <h3 class="todo" style="font-style:italic">Book title goes here</h3>
           <p>The framework set out in full. Available in paperback and for Kindle.</p>
           <p><a href="https://www.amazon.com/dp/B0DHKRX55W">Read it on Amazon</a></p>
+        </div>
+        <div class="work">
+          <div class="kind">Article, under review</div>
+          <h3>Toward an Integrative Framework for Theological, Poetic, and Ecological Meaning-Making</h3>
+          <p>Establishes the intellectual gap in dialogue with Norman Wirzba and Joshua King, develops the etymological architecture, and presents the Symbolic Ecosystem Model, the Narrative Form and the Coding Protocol, with close readings of the Prodigal Son and Hopkins's &ldquo;God's Grandeur&rdquo;.</p>
         </div>
         <div class="work">
           <div class="kind">Novel</div>
@@ -283,7 +363,10 @@
   <div class="wrap">
     <img src="assets/logo-reversed.png" alt="">
     <div class="footgrid">
-      <div>Wasilla, Alaska</div>
+      <div>
+        Framework developed by Dennis Matthews Jr.<br>
+        Wasilla, Alaska
+      </div>
       <div class="footlinks">
         <a href="https://journal.1prayerresearch.org">The Journal of Theopoetecology</a>
         <a href="https://1prayerresearch.org">1Prayer Research Collective</a>
