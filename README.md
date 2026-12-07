@@ -21,16 +21,29 @@ No build step. Vercel serves `index.html` from the repository root as is.
 
 Distinct from the 1Prayer Research Collective palette on purpose.
 
+Taken from the emblem itself rather than chosen, so the site and the logo agree.
+
 | Token | Value | Use |
 | --- | --- | --- |
-| Ink | `#1B1F1A` | Body text, dark panel |
-| Moss | `#4A5A3C` | Links, rules, primary accent |
-| Clay | `#9A5B34` | Secondary accent, labels, numerals |
-| Parchment | `#F7F4EC` | Page background |
-| Parchment alt | `#EFEAE0` | Alternating band |
-| Rule | `#DBD3C2` | Hairlines |
+| Ink | `#192D30` | Body text, dark panel, footer |
+| Gold | `#B0863F` | Links, rules, accents, call to action |
+| Gold lift | `#CDA456` | Accents on dark grounds, hover |
+| Paper | `#FDFCF8` | Page background, matches the emblem's own ground |
+| Paper alt | `#F4F1E8` | Alternating band |
+| Rule | `#DFD9CA` | Hairlines |
 
-Display face is Fraunces, text face is Source Serif 4, both from Google Fonts.
+Display face is Cormorant Garamond, chosen to match the emblem's wordmark. Text face is Source Serif 4. Both from Google Fonts.
+
+## Assets
+
+```
+assets/logo.png           full lockup, transparent, for light grounds
+assets/logo-reversed.png  full lockup for dark grounds, used in the footer
+assets/emblem.png         circular emblem only, 512 square
+assets/favicon.png        64px
+```
+
+All derived from the supplied emblem with the background removed and edges un-composited, so none carries a halo.
 
 ## The five stages
 
