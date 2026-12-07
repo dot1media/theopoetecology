@@ -55,7 +55,6 @@ The framework content on the page (the three roots, the Symbolic Ecosystem Model
 
 ## Before deploying
 
-- [ ] Replace the book title placeholder in the Work section
 - [ ] Confirm whether *Ariyal's Hue* is purchasable, and add a link if so
 - [ ] Confirm the twelve episodes are published somewhere linkable
 - [ ] Check that the journal the article is under review with permits authors to describe the work publicly before a decision
