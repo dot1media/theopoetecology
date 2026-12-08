@@ -180,6 +180,34 @@
   .foot-bottom{display:flex;flex-wrap:wrap;gap:.6rem 2rem;justify-content:space-between;
     margin-top:2.8rem;padding-top:1.4rem;border-top:1px solid rgba(253,252,248,.16);font-size:.79rem}
   .foot-bottom p{margin:0;max-width:44rem}
+
+/* Lineage */
+.lin{display:grid;gap:2.9rem;margin-top:3rem}
+.lingrp{border-top:1px solid var(--rule);padding-top:1.5rem}
+.lingrp h3{font-family:var(--display);font-weight:600;font-size:1.42rem;
+  letter-spacing:.005em;margin:0 0 .5rem;color:var(--ink)}
+.linnote{max-width:42rem;color:var(--muted);font-size:.97rem;margin:0 0 1.3rem}
+ul.refs{list-style:none;margin:0;padding:0;display:grid;gap:1.1rem;max-width:48rem}
+ul.refs li{padding-left:1.15rem;position:relative;line-height:1.62;font-size:1rem}
+ul.refs li::before{content:"";position:absolute;left:0;top:.72em;
+  width:5px;height:5px;border-radius:50%;background:var(--gold)}
+ul.refs cite{font-style:italic}
+@media (min-width:900px){.lin{grid-template-columns:1fr 1fr}
+  .lingrp:last-child{grid-column:1 / -1}}
+
+/* Citation and author */
+.pron{font-family:var(--text);font-variant:small-caps;letter-spacing:.03em;color:var(--gold)}
+.citebox{border:1px solid var(--rule);border-left:3px solid var(--gold);
+  padding:1.7rem 1.8rem;max-width:48rem;background:var(--paper)}
+.citelab{font-family:var(--text);font-size:.7rem;font-weight:600;letter-spacing:.17em;
+  text-transform:uppercase;color:var(--muted);margin:0 0 .45rem}
+.cited{margin:0 0 1.5rem;line-height:1.6}
+.cited cite{font-style:italic}
+.citefoot{margin:.3rem 0 0;font-size:.93rem;color:var(--muted);line-height:1.6}
+.bio{margin-top:3rem;max-width:44rem}
+.bio h3{font-family:var(--display);font-weight:600;font-size:1.42rem;margin:0 0 .8rem}
+.orcid{font-size:.93rem;color:var(--muted);margin-top:1rem}
+.pending{border-bottom:1px dotted var(--muted)}
 </style>
 </head>
 <body>
@@ -195,6 +223,7 @@
       <a href="#model">The model</a>
       <a href="#stages">Narrative form</a>
       <a href="#protocol">The protocol</a>
+      <a href="#lineage">Lineage</a>
       <a href="#work">Work</a>
       <a href="#journal">Journal</a>
       <a href="https://1prayerresearch.org">Collective</a>
@@ -214,7 +243,7 @@
       <div class="sechead">
         <p class="eyebrow">The framework</p>
         <h2>Three roots, each carrying intellectual weight</h2>
-        <p>The name is a constructed hybrid, and each of its three components makes a commitment about the kind of phenomenon the framework describes.</p>
+        <p>The name is a constructed hybrid, and each of its three components makes a commitment about the kind of phenomenon the framework describes. It is pronounced <span class="pron">thee-oh-poh-et-ec-OL-oh-jee</span>, with the stress falling where it falls in <em>ecology</em>.</p>
       </div>
       <div class="triad">
         <div class="term">
@@ -233,7 +262,7 @@
           <p>Meaning does not emerge in isolation but in ecosystems of relation. The relational, systemic and environmental dimensions are architecturally present, not thematic.</p>
         </div>
       </div>
-      <p style="margin-top:2.6rem;max-width:44rem;color:var(--muted)">Together these roots define the framework's object of inquiry: the interaction between symbolic environments constituted by all three dimensions at once. Theopoetecology is not a synthesis of existing fields but an integrative analytical framework whose primary object has not been systematically studied by any adjacent discipline.</p>
+      <p style="margin-top:2.6rem;max-width:44rem;color:var(--muted)">Together these roots define the framework's object of inquiry: the interaction between symbolic environments constituted by all three dimensions at once. Theopoetecology is not a synthesis of existing fields but an integrative analytical framework. Each of its three concerns has a mature literature of its own: theopoetics on the form of theological language, ecotheology on the moral and material claims of the living world, narrative theory on the shape of transformation. What this framework proposes is to treat their intersection as a single object of study rather than as three adjacent conversations.</p>
     </div>
   </section>
 
@@ -297,7 +326,7 @@
         <div>
           <h3>Root</h3>
           <div class="eco">Underground formation</div>
-          <p>Internal struggle, grounding and unseen formation beneath the surface. The invisible work that makes visible transformation possible. Most narrative models have no category for necessary work that leaves no mark on the surface.</p>
+          <p>Internal struggle, grounding and unseen formation beneath the surface. The invisible work that makes visible transformation possible. Read through a conflict-driven lens, this period registers as a lull between events. The Root stage treats it as the work itself.</p>
           <p class="res">Spiritual formation. Kenosis. The desert experience, the forty years in the wilderness.</p>
           <button class="stage-more" data-open="d-root">In the texts <span>&rarr;</span></button>
         </div>
@@ -330,7 +359,7 @@
         <div>
           <h3>Harvest</h3>
           <div class="eco">Legacy and generativity</div>
-          <p>The story extends beyond itself into community, generation, and the planting of new seeds for new narratives. It has no direct equivalent in conflict-driven models.</p>
+          <p>The story extends beyond itself into community, generation, and the planting of new seeds for new narratives. A conflict-driven reading tends to close at resolution; this stage asks what the resolution went on to produce.</p>
           <p class="res">Mission. Community formation. The transmission of wisdom. Generativity.</p>
           <button class="stage-more" data-open="d-harvest">In the texts <span>&rarr;</span></button>
         </div>
@@ -358,6 +387,70 @@
         <div class="domain"><h3><span>8</span>Relational Outcome</h3><p>What ethical response, spiritual formation, or community impact is implied or described?</p></div>
       </div>
       <p style="margin-top:2.6rem;max-width:44rem;color:var(--muted)">Domain 7 operationalises <em>Ripening</em>, the framework's account of theological understanding that cannot be received immediately and requires living into. A fruit does not ripen in a moment. It requires the sustained interaction of seed, root, water, light, soil, time and season.</p>
+    </div>
+  </section>
+
+  <section class="band alt" id="cite">
+    <div class="wrap">
+      <div class="sechead">
+        <p class="eyebrow">Citing this work</p>
+        <h2>How to cite the framework</h2>
+        <p>If you refer to Theopoetecology in published work, cite the book rather than this website. The site is a summary; the argument is in the text.</p>
+      </div>
+
+      <div class="citebox">
+        <p class="citelab">Chicago, notes and bibliography</p>
+        <p class="cited">Matthews, Dennis, Jr. <cite>Theopoetecology: Where God, Creativity and the Living Earth Converge</cite>. Wasilla, AK: 1Prayer Research Collective, 2024.</p>
+        <p class="citelab">APA</p>
+        <p class="cited">Matthews, D., Jr. (2024). <cite>Theopoetecology: Where God, creativity and the living earth converge</cite>. 1Prayer Research Collective.</p>
+        <p class="citefoot">The journal article developing the framework formally is under review. When it appears it will carry a DOI, and it will be the preferred citation for the Symbolic Ecosystem Model and the Analytical Coding Protocol.</p>
+      </div>
+
+      <div class="bio">
+        <h3>About the author</h3>
+        <p>Dennis Matthews Jr. is the author of Theopoetecology and founding editor of <em>Ripening</em>. He holds a BS in information technology and an MBA, and is a doctoral candidate in strategic media at Liberty University. He is a United States Army veteran and works in media production in Wasilla, Alaska. His research concerns how theological meaning is carried by form: in Scripture, in narrative, and in the living world.</p>
+        <p class="orcid">ORCID: <span class="pending">to be added</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="lineage">
+    <div class="wrap">
+      <div class="sechead">
+        <p class="eyebrow">Lineage</p>
+        <h2>The traditions this framework draws on</h2>
+        <p>Theopoetecology is not built from nothing. Each of its three concerns has an established literature, and the framework's claim is about their intersection rather than about any one of them. The works below are the nearest reference points. None of these scholars has endorsed this framework, and several would likely contest parts of it.</p>
+      </div>
+
+      <div class="lin">
+        <div class="lingrp">
+          <h3>On the form of theological language</h3>
+          <p class="linnote">Theopoetics holds that how theology is said belongs to what it says. The framework takes this claim and makes it structural rather than thematic.</p>
+          <ul class="refs">
+            <li>Amos N. Wilder, <cite>Theopoetic: Theology and the Religious Imagination</cite> (Philadelphia: Fortress Press, 1976). The founding statement of the field: before the message, the vision; before the sermon, the hymn.</li>
+            <li>L. Callid Keefe-Perry, <cite>Way to Water: A Theopoetics Primer</cite> (Eugene, OR: Cascade Books, 2014). The field's standard survey, tracing theopoetics from Stanley Hopper in the late 1960s through Rubem Alves and Wilder.</li>
+          </ul>
+        </div>
+
+        <div class="lingrp">
+          <h3>On the living world as theological subject</h3>
+          <p class="linnote">Ecotheology treats the material world as bearing theological weight in its own right rather than as a setting for human religious experience. Domain 4 of the coding protocol depends on this move.</p>
+          <ul class="refs">
+            <li>Sallie McFague, <cite>The Body of God: An Ecological Theology</cite> (Minneapolis: Fortress Press, 1993). Worth noting that McFague reviewed Wilder's <cite>Theopoetic</cite> in 1977: the two lineages this framework joins have met before.</li>
+            <li>Norman Wirzba, <cite>From Nature to Creation: A Christian Vision for Understanding and Loving Our World</cite> (Grand Rapids: Baker Academic, 2015). On what changes when the world is named creation rather than nature.</li>
+          </ul>
+        </div>
+
+        <div class="lingrp">
+          <h3>Where the three already meet</h3>
+          <p class="linnote">The closest existing work to this framework's object, and the reason its claim is about integration rather than discovery.</p>
+          <ul class="refs">
+            <li>Joshua King, <cite>Imagined Spiritual Communities in Britain's Age of Print</cite> (Columbus: Ohio State University Press, 2015). King is Professor of English at Baylor University and directs its Environmental Humanities Minor, writing on poetics, religion and ecology together rather than in sequence.</li>
+          </ul>
+        </div>
+      </div>
+
+      <p style="margin-top:2.6rem;max-width:44rem;color:var(--muted)">The article currently under review develops these relationships properly, in dialogue with Wirzba and King. This page lists starting points, not a literature review.</p>
     </div>
   </section>
 
@@ -442,6 +535,7 @@
         <h4>Published work</h4>
         <ul>
           <li><a href="https://www.amazon.com/dp/B0DHKRX55W">The book</a></li>
+          <li><a href="#lineage">Scholarly lineage</a></li>
           <li><a href="#work">Other work</a></li>
         </ul>
       </div>
