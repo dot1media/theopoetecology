@@ -159,13 +159,25 @@
     font-weight:600;cursor:pointer}
   .dlg-close:hover{background:var(--gold)}
 
-  footer{background:var(--ink);color:#C3CCCD;padding:3.2rem 0 2.6rem;font-size:.86rem;
+  .pubnote{margin-top:3rem;padding-top:2rem;border-top:1px solid rgba(253,252,248,.22);max-width:44rem}
+  .pubnote h3{font-size:clamp(1.4rem,1.15rem + .9vw,1.9rem);margin-bottom:.8rem}
+  .pubnote .eyebrow{margin-bottom:.7rem}
+  footer{background:var(--ink);color:#C3CCCD;padding:3.4rem 0 2rem;font-size:.86rem;
     border-top:1px solid rgba(253,252,248,.14)}
-  footer img{width:min(100%,26rem);margin-bottom:1.8rem}
-  .footgrid{display:flex;flex-wrap:wrap;gap:1.4rem;justify-content:space-between;align-items:flex-end}
-  footer a{color:#C3CCCD}
-  footer a:hover{color:var(--gold-lift)}
-  .footlinks{display:flex;gap:1.3rem;flex-wrap:wrap}
+  footer a{color:#C3CCCD;text-decoration:none}
+  footer a:hover{color:var(--gold-lift);text-decoration:underline}
+  .foot-top{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;gap:clamp(1.6rem,3.5vw,3rem)}
+  @media(max-width:860px){.foot-top{grid-template-columns:1fr 1fr;gap:2.2rem}}
+  @media(max-width:520px){.foot-top{grid-template-columns:1fr}}
+  .foot-brand img{width:min(100%,22rem);margin-bottom:1.2rem}
+  .foot-brand p{font-size:.86rem;margin-bottom:.5rem;max-width:24rem}
+  .foot-col h4{font-family:var(--text);font-size:.68rem;font-weight:600;letter-spacing:.17em;
+    text-transform:uppercase;color:var(--gold-lift);margin:0 0 .9rem}
+  .foot-col ul{list-style:none;margin:0;padding:0}
+  .foot-col li{margin-bottom:.5rem;line-height:1.5}
+  .foot-bottom{display:flex;flex-wrap:wrap;gap:.6rem 2rem;justify-content:space-between;
+    margin-top:2.8rem;padding-top:1.4rem;border-top:1px solid rgba(253,252,248,.16);font-size:.79rem}
+  .foot-bottom p{margin:0;max-width:44rem}
 </style>
 </head>
 <body>
@@ -183,6 +195,7 @@
       <a href="#protocol">The protocol</a>
       <a href="#work">Work</a>
       <a href="#journal">Journal</a>
+      <a href="https://1prayerresearch.org">Collective</a>
     </nav>
   </div>
 </header>
@@ -393,6 +406,13 @@
       </div>
       <p style="max-width:38rem">The journal is a venue, not a school. Theopoetecology is the lens its editors read through, and contributors are under no obligation to adopt the framework or any part of its vocabulary. Submissions are assessed on the quality of their argument and their evidence.</p>
       <a class="cta" href="https://journal.1prayerresearch.org">Visit the journal <span>&rarr;</span></a>
+
+      <div class="pubnote">
+        <p class="eyebrow">Published by</p>
+        <h3>1Prayer Research Collective</h3>
+        <p>An independent publisher based in Wasilla, Alaska. The collective publishes diamond open access: free to read, and free to publish in. No subscriptions, no article processing charges, and no waiver to apply for. Authors retain copyright.</p>
+        <p><a href="https://1prayerresearch.org">Visit the collective <span>&rarr;</span></a></p>
+      </div>
     </div>
   </section>
 
@@ -400,17 +420,40 @@
 
 <footer>
   <div class="wrap">
-    <img src="assets/logo-reversed.png" alt="">
-    <div class="footgrid">
-      <div>
-        Framework developed by Dennis Matthews Jr.<br>
-        Wasilla, Alaska
+    <div class="foot-top">
+      <div class="foot-brand">
+        <img src="assets/logo-reversed.png" alt="">
+        <p>An independent research framework for theological, poetic, and ecological inquiry.</p>
+        <p>Developed by Dennis Matthews Jr.<br>Wasilla, Alaska, United States</p>
       </div>
-      <div class="footlinks">
-        <a href="https://journal.1prayerresearch.org">The Journal of Theopoetecology</a>
-        <a href="https://1prayerresearch.org">1Prayer Research Collective</a>
-        <a href="mailto:contact@1prayerresearch.org">contact@1prayerresearch.org</a>
+      <div class="foot-col">
+        <h4>The framework</h4>
+        <ul>
+          <li><a href="#framework">Etymology</a></li>
+          <li><a href="#model">Symbolic Ecosystem Model</a></li>
+          <li><a href="#stages">Narrative Form</a></li>
+          <li><a href="#protocol">Analytical Coding Protocol</a></li>
+        </ul>
       </div>
+      <div class="foot-col">
+        <h4>Published work</h4>
+        <ul>
+          <li><a href="https://www.amazon.com/dp/B0DHKRX55W">The book</a></li>
+          <li><a href="#work">Other work</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Related</h4>
+        <ul>
+          <li><a href="https://journal.1prayerresearch.org">The Journal of Theopoetecology</a></li>
+          <li><a href="https://1prayerresearch.org">1Prayer Research Collective</a></li>
+          <li><a href="mailto:contact@1prayerresearch.org">contact@1prayerresearch.org</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>&copy; 2026 Dennis Matthews Jr. Theopoetecology is an independent research framework. The Journal of Theopoetecology is published separately by <a href="https://1prayerresearch.org">1Prayer Research Collective</a>.</p>
+      <p>Contributors to the journal are under no obligation to adopt this framework.</p>
     </div>
   </div>
 </footer>
