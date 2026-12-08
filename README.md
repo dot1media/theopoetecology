@@ -40,10 +40,17 @@ Display face is Cormorant Garamond, chosen to match the emblem's wordmark. Text 
 assets/logo.png           full lockup, transparent, for light grounds
 assets/logo-reversed.png  full lockup for dark grounds, used in the footer
 assets/emblem.png         circular emblem only, 512 square
+assets/emblem-small.png   emblem with alpha boosted for small sizes, used in the header
 assets/favicon.png        64px
 ```
 
 All derived from the supplied emblem with the background removed and edges un-composited, so none carries a halo.
+
+## Click-through detail
+
+The nodes of the Symbolic Ecosystem Model and each of the five stages open a native `<dialog>` carrying deeper context drawn from the source article: for the stages, how each maps onto the Prodigal Son and Hopkins's "God's Grandeur". Twelve dialogs, no dependencies, closes on Escape, on the close button, or on a click outside. If scripting is unavailable the page still reads; only the extra detail is unavailable.
+
+The emblem is detailed line art, so it washes out when downscaled. `emblem-small.png` is pre-scaled with its alpha boosted so the strokes hold at header size. Do not point the header at `emblem.png`.
 
 ## The five stages
 

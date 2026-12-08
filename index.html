@@ -39,7 +39,7 @@
   header{border-bottom:1px solid var(--rule)}
   .bar{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:1rem 0}
   .brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:inherit}
-  .brand img{width:40px;height:40px}
+  .brand img{width:46px;height:46px}
   .brand b{font-family:var(--display);font-weight:600;font-size:1.2rem;letter-spacing:.01em;white-space:nowrap}
   nav{display:flex;gap:1.35rem;font-size:.86rem}
   nav a{color:var(--muted);text-decoration:none}
@@ -125,6 +125,40 @@
   .cta span{transition:transform .18s ease}
   .cta:hover span{transform:translateX(3px)}
 
+
+  /* Clickable model nodes and stage disclosures */
+  button.node{font:inherit;color:inherit;width:100%;cursor:pointer;
+    transition:border-color .16s ease, background .16s ease}
+  button.node:hover{border-color:var(--gold-lift);background:rgba(205,164,86,.12)}
+  button.node:focus-visible,.stage-more:focus-visible,.dlg-close:focus-visible{
+    outline:2px solid var(--gold-lift);outline-offset:3px}
+  .node .plus{display:block;margin-top:.35rem;font-size:.68rem;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--gold-lift);opacity:.85}
+
+  .stage-more{display:inline-flex;align-items:center;gap:.45rem;margin-top:1.1rem;
+    background:none;border:0;padding:0;cursor:pointer;font-family:var(--text);
+    font-size:.82rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;
+    color:var(--gold);border-bottom:1px solid rgba(176,134,63,.4);line-height:1.6}
+  .stage-more:hover{color:var(--ink);border-bottom-color:var(--ink)}
+  .stage-more span{transition:transform .16s ease}
+  .stage-more:hover span{transform:translateX(3px)}
+
+  dialog{border:0;padding:0;background:transparent;max-width:min(92vw,42rem);width:100%}
+  dialog::backdrop{background:rgba(12,20,21,.62)}
+  .dlg{background:var(--paper);border:1px solid var(--rule);border-top:3px solid var(--gold);
+    border-radius:3px;padding:clamp(1.6rem,4vw,2.6rem);max-height:84vh;overflow-y:auto;text-align:left}
+  .dlg .kicker{font-family:var(--text);font-size:.68rem;font-weight:600;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--gold);margin:0 0 .6rem}
+  .dlg h3{font-size:clamp(1.5rem,1.2rem + 1vw,2rem);margin:0 0 1.1rem}
+  .dlg p{font-size:.98rem;color:var(--muted);margin:0 0 1em}
+  .dlg p:last-of-type{margin-bottom:0}
+  .dlg .src{font-family:var(--text);font-size:.7rem;font-weight:600;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--ink);margin:1.5rem 0 .5rem}
+  .dlg-close{margin-top:1.8rem;background:var(--ink);color:var(--paper);border:0;
+    padding:.6rem 1.3rem;border-radius:2px;font-family:var(--text);font-size:.85rem;
+    font-weight:600;cursor:pointer}
+  .dlg-close:hover{background:var(--gold)}
+
   footer{background:var(--ink);color:#C3CCCD;padding:3.2rem 0 2.6rem;font-size:.86rem;
     border-top:1px solid rgba(253,252,248,.14)}
   footer img{width:min(100%,26rem);margin-bottom:1.8rem}
@@ -139,7 +173,7 @@
 <header>
   <div class="wrap bar">
     <a class="brand" href="/">
-      <img src="assets/emblem.png" alt="">
+      <img src="assets/emblem-small.png" alt="">
       <b>Theopoetecology</b>
     </a>
     <nav>
@@ -197,23 +231,23 @@
       </div>
 
       <div class="flow">
-        <div class="node lead"><small>Source</small>Divine meaning and revelation</div>
+        <button class="node lead" data-open="d-source"><small>Source</small>Divine meaning and revelation<span class="plus">Read more</span></button>
         <div class="arrow">&darr;</div>
         <div class="trio">
-          <div class="node">Scriptural imagery</div>
-          <div class="node">Ecological symbolism</div>
-          <div class="node">Cultural narratives</div>
+          <button class="node" data-open="d-env">Scriptural imagery<span class="plus">Read more</span></button>
+          <button class="node" data-open="d-env">Ecological symbolism<span class="plus">Read more</span></button>
+          <button class="node" data-open="d-env">Cultural narratives<span class="plus">Read more</span></button>
         </div>
         <div class="arrow">&darr;</div>
-        <div class="node">Poetic and aesthetic expression</div>
+        <button class="node" data-open="d-poetic">Poetic and aesthetic expression<span class="plus">Read more</span></button>
         <div class="arrow">&darr;</div>
-        <div class="node">Lived human experience</div>
+        <button class="node" data-open="d-lived">Lived human experience<span class="plus">Read more</span></button>
         <div class="arrow">&darr;</div>
-        <div class="node"><small>Interaction</small>Interpretive ecology</div>
+        <button class="node" data-open="d-interp"><small>Interaction</small>Interpretive ecology<span class="plus">Read more</span></button>
         <div class="arrow">&darr;</div>
-        <div class="node">Theological perception</div>
+        <button class="node" data-open="d-percep">Theological perception<span class="plus">Read more</span></button>
         <div class="arrow">&darr;</div>
-        <div class="node end"><small>Outcome</small>Practical formation and ethical response</div>
+        <button class="node end" data-open="d-form"><small>Outcome</small>Practical formation and ethical response<span class="plus">Read more</span></button>
         <p class="cycle">The linear presentation is a convenience of exposition. In lived experience a single moment of perception may activate every environment at once.</p>
       </div>
 
@@ -239,6 +273,7 @@
           <div class="eco">Germination, potential</div>
           <p>A calling, question, crisis or symbolic image that generates the narrative. Small, yet containing the potential of the entire arc.</p>
           <p class="res">Divine initiative. The kingdom in its smallest form. Mark 4:30&ndash;32.</p>
+          <button class="stage-more" data-open="d-seed">In the texts <span>&rarr;</span></button>
         </div>
       </div>
 
@@ -249,6 +284,7 @@
           <div class="eco">Underground formation</div>
           <p>Internal struggle, grounding and unseen formation beneath the surface. The invisible work that makes visible transformation possible. Most narrative models have no category for necessary work that leaves no mark on the surface.</p>
           <p class="res">Spiritual formation. Kenosis. The desert experience, the forty years in the wilderness.</p>
+          <button class="stage-more" data-open="d-root">In the texts <span>&rarr;</span></button>
         </div>
       </div>
 
@@ -259,6 +295,7 @@
           <div class="eco">Visible emergence</div>
           <p>Transformation becomes visible. Conflict, movement, exploration and outward change.</p>
           <p class="res">Discipleship. The struggle toward wholeness. The working out of vocation.</p>
+          <button class="stage-more" data-open="d-growth">In the texts <span>&rarr;</span></button>
         </div>
       </div>
 
@@ -269,6 +306,7 @@
           <div class="eco">Ripened meaning</div>
           <p>The visible outcome: realisation, reconciliation, wisdom, redemption or sacrifice. Meaning made tangible and formative.</p>
           <p class="res">Revelation. Reconciliation. Sacrifice. The harvest of formation.</p>
+          <button class="stage-more" data-open="d-fruit">In the texts <span>&rarr;</span></button>
         </div>
       </div>
 
@@ -279,6 +317,7 @@
           <div class="eco">Legacy and generativity</div>
           <p>The story extends beyond itself into community, generation, and the planting of new seeds for new narratives. It has no direct equivalent in conflict-driven models.</p>
           <p class="res">Mission. Community formation. The transmission of wisdom. Generativity.</p>
+          <button class="stage-more" data-open="d-harvest">In the texts <span>&rarr;</span></button>
         </div>
       </div>
 
@@ -375,6 +414,37 @@
     </div>
   </div>
 </footer>
+
+<dialog id="d-source" aria-labelledby="d-source-t"><div class="dlg"><p class="kicker">Symbolic Ecosystem Model</p><h3 id="d-source-t">Divine meaning and revelation</h3><p>The model begins here rather than with human cultural production. Theopoetecology is not a constructivist framework that reduces theological meaning to human symbolic activity. It affirms that there is something to be received, not only constructed.</p><p>What the framework insists on is that the receiving always happens through symbolic forms. There is no unmediated, purely propositional delivery of divine truth that bypasses language, image, body, community and the living world.</p><button class="dlg-close" data-close>Close</button></div></dialog>
+<dialog id="d-env" aria-labelledby="d-env-t"><div class="dlg"><p class="kicker">Symbolic Ecosystem Model</p><h3 id="d-env-t">The three symbolic environments</h3><p>Scripture, ecological symbolism and cultural narrative are the environments through which divine meaning moves. They are not illustrations attached to a message that could have arrived some other way.</p><p class="src">Why scripture carries it ecologically</p><p>Isaiah 55:10&ndash;11 gives the model its most explicit biblical expression. The word that goes out from God's mouth is compared to rain and snow that water the earth and make it bud. The word descends, enters soil, enables growth, produces fruit. On this reading that is not metaphor but description: the word functions ecologically.</p><p class="src">Why ecosystem rather than system</p><p>An ecosystem has properties a system does not: emergence, meaning properties arising from interaction that are present in no individual component; resilience and vulnerability; succession and development; and interdependence, in which the health of the whole depends on the health of the relationships rather than the components alone. Ecological processes enter the analysis as theologically significant realities in their own right, not as metaphors for human spiritual states.</p><button class="dlg-close" data-close>Close</button></div></dialog>
+<dialog id="d-poetic" aria-labelledby="d-poetic-t"><div class="dlg"><p class="kicker">Symbolic Ecosystem Model</p><h3 id="d-poetic-t">Poetic and aesthetic expression</h3><p>Form is not incidental to content. A psalm does not say the same thing as a theological treatise that paraphrases it. The difference in form is a difference in meaning, and a difference in the kind of formation that follows.</p><p>This is the claim the framework takes from the theopoetics tradition and makes structural rather than thematic: imaginative, aesthetic and embodied forms of expression are not supplementary to theological knowledge but constitutive of its deepest modes.</p><button class="dlg-close" data-close>Close</button></div></dialog>
+<dialog id="d-lived" aria-labelledby="d-lived-t"><div class="dlg"><p class="kicker">Symbolic Ecosystem Model</p><h3 id="d-lived-t">Lived human experience</h3><p>Genuine knowledge of a particular soil, a particular animal, a particular season comes through witness, presence, participation and patience. It does not come through observation or documentation alone.</p><p>The same holds for theological perception. It forms through sustained encounter rather than through a single act of transmission, which is why the framework treats lived experience as an environment in the ecosystem rather than as the place where meaning is finally applied.</p><button class="dlg-close" data-close>Close</button></div></dialog>
+<dialog id="d-interp" aria-labelledby="d-interp-t"><div class="dlg"><p class="kicker">Symbolic Ecosystem Model</p><h3 id="d-interp-t">Interpretive ecology</h3><p>This is the layer at which the environments act on one another, and it is the framework's actual object of inquiry. Not any single environment studied in isolation, but the dynamic ecosystem they together constitute.</p><p>The linear presentation above is a convenience of exposition, not an accurate picture of how the ecosystem works. In living theological experience a single moment of perception may simultaneously activate scriptural imagery, ecological observation, cultural narrative and personal memory. The model shows the components; experience shows them working together.</p><button class="dlg-close" data-close>Close</button></div></dialog>
+<dialog id="d-percep" aria-labelledby="d-percep-t"><div class="dlg"><p class="kicker">Symbolic Ecosystem Model</p><h3 id="d-percep-t">Theological perception</h3><p>The model implies a particular theology of revelation. Against propositional revelation, understood as the view that divine communication is primarily the transmission of correct beliefs, the framework proposes <em>relational revelation</em>: divine communication oriented toward relationship and transformation, moving through the full range of symbolic environments rather than exclusively through doctrinal statement.</p><p>The form of revelation is not incidental to its content.</p><button class="dlg-close" data-close>Close</button></div></dialog>
+<dialog id="d-form" aria-labelledby="d-form-t"><div class="dlg"><p class="kicker">Symbolic Ecosystem Model</p><h3 id="d-form-t">Practical formation and ethical response</h3><p>The model ends here deliberately. Theological understanding that does not manifest in transformed practice has not completed its arc, and the framework measures its success not by the elegance of its theoretical model but by the quality of the formation it enables.</p><p>This is also the benchmark the eighth analytical domain applies, which asks what ethical response, spiritual formation or community impact a text implies or describes.</p><button class="dlg-close" data-close>Close</button></div></dialog>
+<dialog id="d-seed" aria-labelledby="d-seed-t"><div class="dlg"><p class="kicker">Narrative Form, stage one</p><h3 id="d-seed-t">Seed in the texts</h3><p class="src">The Prodigal Son</p><p>The younger son's demand for his inheritance. An act of reckless initiation that is small, morally ambiguous and generative, containing within it the potential of the entire arc.</p><p class="src">Hopkins, &ldquo;God's Grandeur&rdquo;</p><p>The opening declaration that the world is charged with the grandeur of God. The word <em>charged</em> carries three resonances at once: electrical charge, anticipating the lightning of the following simile; moral charge, an obligation laid upon the world; and physical charge, the accumulated potential of a stored force. The Seed declares presence as potential, charged but not yet discharged. The whole arc of the poem is contained in that compressed beginning.</p><button class="dlg-close" data-close>Close</button></div></dialog>
+<dialog id="d-root" aria-labelledby="d-root-t"><div class="dlg"><p class="kicker">Narrative Form, stage two</p><h3 id="d-root-t">Root in the texts</h3><p class="src">The Prodigal Son</p><p>The far country and the pig pen. The text does not narrate what happened there. It reports only the surface fact of degradation, and then the phrase &ldquo;came to himself&rdquo;. The Root stage is not shown; it is undergone.</p><p>Standard conflict-driven analysis treats this as context or delay. The framework reads it as the architecturally necessary formation without which the Growth, meaning the decision to return, would be impossible.</p><p class="src">Hopkins, &ldquo;God's Grandeur&rdquo;</p><p>The second quatrain. &ldquo;Generations have trod, have trod, have trod.&rdquo; The repetition is temporal depth rather than sonic emphasis: three generations of accumulated compression, the weight of industrial time bearing down on the language itself. This is the darkest, most enclosed moment of the poem, and the Root stage in its most theologically demanding form, where hidden formation appears from the surface to be permanent depletion.</p><button class="dlg-close" data-close>Close</button></div></dialog>
+<dialog id="d-growth" aria-labelledby="d-growth-t"><div class="dlg"><p class="kicker">Narrative Form, stage three</p><h3 id="d-growth-t">Growth in the texts</h3><p class="src">The Prodigal Son</p><p>The decision to return and the journey homeward. The first visible emergence of transformation.</p><p class="src">Hopkins, &ldquo;God's Grandeur&rdquo;</p><p>The volta. &ldquo;And for all this, nature is never spent.&rdquo; The adversative phrase is the pivot of the entire poem: it acknowledges the full weight of the Root stage and then announces the emergence. Something has been forming beneath the surface that the appearance of depletion has not reached.</p><button class="dlg-close" data-close>Close</button></div></dialog>
+<dialog id="d-fruit" aria-labelledby="d-fruit-t"><div class="dlg"><p class="kicker">Narrative Form, stage four</p><h3 id="d-fruit-t">Fruit in the texts</h3><p class="src">The Prodigal Son</p><p>The father's welcome and the feast. The excessive, uneconomic, embarrassing manifestation of grace that is the theological heart of the parable.</p><p class="src">Hopkins, &ldquo;God's Grandeur&rdquo;</p><p>The Holy Ghost brooding over the bent world with warm breast and bright wings. The image echoes Genesis 1:2, where the Spirit broods over the primordial waters before creation. The Fruit here is a recovery of creation's original blessing as still operative beneath industrial desolation.</p><button class="dlg-close" data-close>Close</button></div></dialog>
+<dialog id="d-harvest" aria-labelledby="d-harvest-t"><div class="dlg"><p class="kicker">Narrative Form, stage five</p><h3 id="d-harvest-t">Harvest in the texts</h3><p class="src">The Prodigal Son</p><p>Notably incomplete. The elder brother is standing outside, and the parable ends with the father's invitation still extended and the response still open. The Harvest is offered to the reader. Every encounter with the parable is a new Harvest, a new planting of the question of whether one will enter.</p><p class="src">Hopkins, &ldquo;God's Grandeur&rdquo;</p><p>Embedded in the cyclical structure of the sonnet. The poem ends where it began, but the circuit is now complete: the reader who has undergone the Root stage of industrial despair and the Growth of recovered freshness arrives at the Fruit as something earned rather than simply declared. The Harvest is the reader's changed perception of the world they are about to re-enter.</p><button class="dlg-close" data-close>Close</button></div></dialog>
+
+<script>
+(function(){
+  var open = function(id){
+    var d = document.getElementById(id);
+    if (!d) return;
+    if (typeof d.showModal === 'function') { d.showModal(); } else { d.setAttribute('open',''); }
+  };
+  document.querySelectorAll('[data-open]').forEach(function(b){
+    b.addEventListener('click', function(){ open(b.getAttribute('data-open')); });
+  });
+  document.querySelectorAll('dialog').forEach(function(d){
+    d.addEventListener('click', function(e){ if (e.target === d) d.close(); });
+    var c = d.querySelector('[data-close]');
+    if (c) c.addEventListener('click', function(){ d.close(); });
+  });
+})();
+</script>
 
 </body>
 </html>
